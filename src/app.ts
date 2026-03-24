@@ -8,7 +8,6 @@ import router from './app/routes';
 import { globalErrorHandler } from './app/middlewares/globalErrorHandler';
 import notFound from './app/middlewares/notFound';
 import { LogsRoutes } from './app/modules/Logs/logs.routes';
-import { uploadDir } from './app/config/upload.config';
 import cookieParser from 'cookie-parser';
 import { envVars } from './app/config/env';
 import path from 'path';
@@ -24,9 +23,7 @@ app.use(
       envVars.FRONTEND_URL,
       envVars.BETTER_AUTH_URL,
       'http://localhost:3020',
-      'http://localhost:5010',
-      'https://rbac.com.bd',
-      'https://www.rbac.com.bd',
+      'http://localhost:5000',
     ],
     credentials: true,
     methods: ['GET', 'POST', 'PUT', 'DELETE', 'PATCH'],
@@ -43,12 +40,10 @@ app.use(express.urlencoded({ extended: true }));
 app.use(express.json());
 app.use(cookieParser());
 
-// Serve the uploads directory statically
-app.use('/uploads', express.static(uploadDir));
-
 app.use('/api/v1', router);
 
 // Test route
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
 app.get('/', (req: Request, res: Response, next: NextFunction) => {
   const currentDateTime = new Date().toISOString();
   const clientIp = req.headers['x-forwarded-for'] || req.socket.remoteAddress;

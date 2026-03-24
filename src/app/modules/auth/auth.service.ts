@@ -131,11 +131,7 @@ const getMe = async (user: IRequestUser) => {
       id: user.userId,
     },
     include: {
-      customer: {
-        include: {
-          orders: true,
-        },
-      },
+      customer: true,
       admin: true,
     },
   });

@@ -16,9 +16,11 @@ import z from 'zod';
 import { envVars } from '../config/env';
 
 export const globalErrorHandler = async (
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   err: any,
   req: Request,
   res: Response,
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
   next: NextFunction
 ) => {
   if (envVars.NODE_ENV === 'development') {

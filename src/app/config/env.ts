@@ -28,10 +28,6 @@ interface EnvConfig {
   GOOGLE_CALLBACK_URL: string;
   FRONTEND_URL: string;
   BACKEND_URL: string;
-  STEADFAST_API_KEY: string;
-  STEADFAST_SECRET_KEY: string;
-  STEADFAST_WEBHOOK_SECRET: string;
-
   SUPER_ADMIN_EMAIL: string;
   SUPER_ADMIN_PASSWORD: string;
 }
@@ -59,9 +55,6 @@ const loadEnvVariables = (): EnvConfig => {
     'GOOGLE_CALLBACK_URL',
     'FRONTEND_URL',
     'BACKEND_URL',
-    'STEADFAST_API_KEY',
-    'STEADFAST_SECRET_KEY',
-    'STEADFAST_WEBHOOK_SECRET',
     'SUPER_ADMIN_EMAIL',
     'SUPER_ADMIN_PASSWORD',
   ];
@@ -102,10 +95,6 @@ const loadEnvVariables = (): EnvConfig => {
     GOOGLE_CALLBACK_URL: process.env.GOOGLE_CALLBACK_URL as string,
     FRONTEND_URL: process.env.FRONTEND_URL as string,
     BACKEND_URL: process.env.BACKEND_URL as string,
-    STEADFAST_API_KEY: process.env.STEADFAST_API_KEY as string,
-    STEADFAST_SECRET_KEY: process.env.STEADFAST_SECRET_KEY as string,
-    STEADFAST_WEBHOOK_SECRET: process.env.STEADFAST_WEBHOOK_SECRET as string,
-
     SUPER_ADMIN_EMAIL: process.env.SUPER_ADMIN_EMAIL as string,
     SUPER_ADMIN_PASSWORD: process.env.SUPER_ADMIN_PASSWORD as string,
   };

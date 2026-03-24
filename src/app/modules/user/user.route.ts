@@ -1,6 +1,5 @@
 import { Router } from 'express';
 import { UserController } from './user.controller';
-import { createAdminZodSchema } from './user.validation';
 import { checkAuth } from '../../middlewares/auth';
 import { Role } from '@prisma/client';
 
